@@ -14,7 +14,8 @@ function App() {
   // --- HELPERS ---
   const fetchDoctors = async () => {
     try {
-      const response = await fetch('http://localhost:5000/doctors');
+      // UPDATED: Points to Render Backend
+      const response = await fetch('https://healthcare-modex.onrender.com/doctors');
       const data = await response.json();
       if (response.ok) setDoctors(data);
     } catch (err) { console.error('Error fetching doctors'); }
@@ -22,7 +23,8 @@ function App() {
 
   const fetchMyAppointments = async (userId) => {
     try {
-      const response = await fetch(`http://localhost:5000/my-appointments/${userId}`);
+      // UPDATED: Points to Render Backend
+      const response = await fetch(`https://healthcare-modex.onrender.com/my-appointments/${userId}`);
       const data = await response.json();
       if (response.ok) setMyAppointments(data);
     } catch (err) { console.error('Error fetching appointments'); }
@@ -32,7 +34,8 @@ function App() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/login', {
+      // UPDATED: Points to Render Backend
+      const response = await fetch('https://healthcare-modex.onrender.com/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -50,7 +53,8 @@ function App() {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/register', {
+      // UPDATED: Points to Render Backend
+      const response = await fetch('https://healthcare-modex.onrender.com/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password, role: 'patient' })
@@ -64,7 +68,8 @@ function App() {
 
   const bookAppointment = async (doctorId) => {
     try {
-      const response = await fetch('http://localhost:5000/appointments', {
+      // UPDATED: Points to Render Backend
+      const response = await fetch('https://healthcare-modex.onrender.com/appointments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
